@@ -1,0 +1,411 @@
+{
+  "2026-04-27": {
+    "date": "2026-04-27",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "ruti",
+      "orit",
+      "tali",
+      null
+    ],
+    "statuses": {
+      "ruti": "scheduled",
+      "orit": "scheduled",
+      "tali": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-04-28": {
+    "date": "2026-04-28",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "michal",
+      "hodai",
+      "tali"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "ruti": "bench",
+      "hodai": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-04-26": {
+    "date": "2026-04-26",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "tali",
+      "michal",
+      "ruti"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "ruti": "scheduled",
+      "hodai": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-04-23": {
+    "date": "2026-04-23",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "tali",
+      "ruti",
+      "hodai"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "ruti": "scheduled",
+      "hodai": "scheduled",
+      "michal": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-04-22": {
+    "date": "2026-04-22",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "tali",
+      "michal",
+      "haya",
+      "ruti"
+    ],
+    "statuses": {
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "haya": "scheduled",
+      "ruti": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-04-20": {
+    "date": "2026-04-20",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "ruti",
+      "orit",
+      "tali",
+      null
+    ],
+    "statuses": {
+      "ruti": "scheduled",
+      "orit": "scheduled",
+      "tali": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-04-21": {
+    "date": "2026-04-21",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "tali",
+      "michal",
+      "ruti"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "ruti": "scheduled",
+      "hodai": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-04-19": {
+    "date": "2026-04-19",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "tali",
+      "michal",
+      "ruti"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "ruti": "scheduled",
+      "hodai": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-04-29": {
+    "date": "2026-04-29",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "tali",
+      "michal",
+      "haya",
+      "ruti"
+    ],
+    "statuses": {
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "haya": "scheduled",
+      "ruti": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-02": {
+    "date": "2026-05-02",
+    "dayOfWeek": 6,
+    "driverActive": true,
+    "seats": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "statuses": {},
+    "tokens": {},
+    "emailsSent": true,
+    "notes": ""
+  },
+  "2026-04-30": {
+    "date": "2026-04-30",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "tali",
+      "ruti",
+      "hodai"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "ruti": "scheduled",
+      "hodai": "scheduled",
+      "michal": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-03": {
+    "date": "2026-05-03",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "billie",
+      null,
+      null,
+      null
+    ],
+    "statuses": {
+      "billie": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-04": {
+    "date": "2026-05-04",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "ruti",
+      "orit",
+      "tali",
+      null
+    ],
+    "statuses": {
+      "ruti": "scheduled",
+      "orit": "scheduled",
+      "tali": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-05": {
+    "date": "2026-05-05",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "tali",
+      "michal",
+      "ruti"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "ruti": "scheduled",
+      "hodai": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-06": {
+    "date": "2026-05-06",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "tali",
+      "michal",
+      "haya",
+      "ruti"
+    ],
+    "statuses": {
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "haya": "scheduled",
+      "ruti": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-07": {
+    "date": "2026-05-07",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "tali",
+      "ruti",
+      "hodai"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "ruti": "scheduled",
+      "hodai": "scheduled",
+      "michal": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-10": {
+    "date": "2026-05-10",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      null,
+      "billie",
+      null,
+      null
+    ],
+    "statuses": {
+      "billie": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-11": {
+    "date": "2026-05-11",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      null,
+      "2",
+      null,
+      null
+    ],
+    "statuses": {
+      "2": "confirmed",
+      "3": "cancelled",
+      "5": "bench",
+      "ruti": "bench",
+      "orit": "bench",
+      "tali": "bench",
+      "member_1778514569545_3zd620bx1": "bench"
+    },
+    "tokens": {
+      "194f7a53-c762-434f-9146-0b5b2ac93c5e": {
+        "memberId": "3",
+        "date": "2026-05-11",
+        "used": true
+      },
+      "21f703e6-bb1d-4767-8c5d-a69361fccf68": {
+        "memberId": "2",
+        "date": "2026-05-11",
+        "used": true
+      }
+    },
+    "emailsSent": true,
+    "notes": ""
+  },
+  "2026-05-12": {
+    "date": "2026-05-12",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "orit",
+      "tali",
+      "michal",
+      "ruti"
+    ],
+    "statuses": {
+      "orit": "scheduled",
+      "tali": "scheduled",
+      "michal": "scheduled",
+      "ruti": "scheduled",
+      "hodai": "bench"
+    },
+    "tokens": {},
+    "emailsSent": true,
+    "notes": ""
+  },
+  "2026-05-14": {
+    "date": "2026-05-14",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "5",
+      "6",
+      "3",
+      "member_1778514569545_3zd620bx1"
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "5": "scheduled",
+      "6": "scheduled",
+      "member_1778514569545_3zd620bx1": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  }
+}

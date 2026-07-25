@@ -33,24 +33,56 @@ function getTomorrow() {
   return d.toISOString().split('T')[0];
 }
 
-function emailHtml({ title, bodyHtml, confirmUrl, cancelUrl, color = '#00b894' }) {
+function emailHtml({ title, bodyHtml, confirmUrl, cancelUrl }) {
   const buttons = confirmUrl ? `
-    <div style="text-align:center;margin:28px 0 12px">
-      <a href="${confirmUrl}" style="background:#00b894;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-size:17px;font-weight:bold;margin-left:10px;display:inline-block">✅ אני מגיע/ה</a>
-      <a href="${cancelUrl}" style="background:#e17055;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-size:17px;font-weight:bold;display:inline-block">❌ לא מגיע/ה</a>
-    </div>
-    <p style="text-align:center;color:#999;font-size:12px">כל לחיצה מעדכנת את המערכת באופן אוטומטי</p>
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 16px">
+      <tr>
+        <td align="center">
+          <table cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="padding-left:8px">
+                <a href="${cancelUrl}"
+                   style="display:inline-block;background:#fff;color:#e74c3c;border:2px solid #e74c3c;padding:13px 28px;border-radius:50px;text-decoration:none;font-size:16px;font-weight:bold;font-family:Arial,sans-serif">
+                  ✗ &nbsp;אני לא נוסעת מחר
+                </a>
+              </td>
+              <td>
+                <a href="${confirmUrl}"
+                   style="display:inline-block;background:#22c55e;color:#fff;padding:13px 28px;border-radius:50px;text-decoration:none;font-size:16px;font-weight:bold;font-family:Arial,sans-serif">
+                  ✓ &nbsp;אני נוסעת מחר
+                </a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+    <p style="text-align:center;color:#aaa;font-size:12px;font-family:Arial,sans-serif">כל לחיצה מעדכנת את המערכת באופן אוטומטי</p>
   ` : '';
 
   return `<!DOCTYPE html><html dir="rtl" lang="he">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:20px;background:#f0f0f0;font-family:Arial,sans-serif;direction:rtl">
-  <div style="max-width:480px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.12)">
-    <div style="background:#1a1a2e;padding:24px;text-align:center">
-      <div style="font-size:52px">🚗</div>
-      <h2 style="color:#fff;margin:8px 0 0;font-size:22px">${title}</h2>
+<body style="margin:0;padding:24px 16px;background:#f0f0f0;font-family:Arial,sans-serif;direction:rtl">
+  <div style="max-width:480px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.09)">
+
+    <!-- Header -->
+    <div style="background:#f8f8f8;border-bottom:1px solid #eee;padding:22px 28px;text-align:right">
+      <div style="font-size:13px;color:#aaa;margin-bottom:4px">Tremp.it</div>
+      <h2 style="margin:0;font-size:20px;color:#1a1a1a;font-weight:700">${title}</h2>
     </div>
-    <div style="padding:24px 28px">${bodyHtml}${buttons}</div>
+
+    <!-- Body -->
+    <div style="padding:24px 28px 8px;color:#333;font-size:15px;line-height:1.7">
+      ${bodyHtml}
+    </div>
+
+    <!-- Action buttons -->
+    ${buttons}
+
+    <!-- Footer -->
+    <div style="background:#f8f8f8;border-top:1px solid #eee;padding:14px 28px;text-align:center">
+      <span style="font-size:11px;color:#bbb;font-family:Arial,sans-serif">Tremp.it · ניהול נסיעות</span>
+    </div>
   </div>
 </body></html>`;
 }
@@ -65,13 +97,13 @@ async function sendConfirmationEmail(member, date, token, settings) {
   const html = emailHtml({
     title: `נסיעה מחר – ${dateDisplay}`,
     bodyHtml: `
-      <p>שלום <strong>${member.name}</strong> 👋</p>
-      <p>יש לך נסיעה מתוכננת מחר עם <strong>${settings.driverName}</strong>:</p>
-      <div style="background:#f8f9fa;border-radius:10px;padding:16px;margin:16px 0;border-right:4px solid #00b894">
-        <p style="margin:6px 0">📅 <strong>${dateDisplay}</strong></p>
-        <p style="margin:6px 0">🕐 שעת יציאה: <strong>${settings.departureTime}</strong></p>
+      <p style="margin:0 0 12px">שלום <strong>${member.name}</strong>,</p>
+      <p style="margin:0 0 16px">יש לך נסיעה מתוכננת מחר עם <strong>${settings.driverName}</strong>.</p>
+      <div style="background:#f8f8f8;border-radius:12px;padding:14px 18px;margin:0 0 16px;border-right:4px solid #22c55e">
+        <p style="margin:4px 0;font-size:14px;color:#555">תאריך: <strong style="color:#1a1a1a">${dateDisplay}</strong></p>
+        <p style="margin:4px 0;font-size:14px;color:#555">שעת יציאה: <strong style="color:#1a1a1a">${settings.departureTime}</strong></p>
       </div>
-      <p>אנא אשר/י את הנסיעה כדי לשמור את מקומך:</p>
+      <p style="margin:0 0 8px;font-size:14px;color:#555">אנא אשרי את הנסיעה כדי לשמור את מקומך:</p>
     `,
     confirmUrl,
     cancelUrl,
@@ -95,13 +127,13 @@ async function sendInviteEmail(member, date, token, settings) {
   const html = emailHtml({
     title: `נפתח מקום! – ${dateDisplay}`,
     bodyHtml: `
-      <p>שלום <strong>${member.name}</strong> 🎉</p>
-      <p>נפתח מקום בנסיעה של <strong>${settings.driverName}</strong> מחר:</p>
-      <div style="background:#f8f9fa;border-radius:10px;padding:16px;margin:16px 0;border-right:4px solid #fdcb6e">
-        <p style="margin:6px 0">📅 <strong>${dateDisplay}</strong></p>
-        <p style="margin:6px 0">🕐 שעת יציאה: <strong>${settings.departureTime}</strong></p>
+      <p style="margin:0 0 12px">שלום <strong>${member.name}</strong>,</p>
+      <p style="margin:0 0 16px">נפתח מקום בנסיעה של <strong>${settings.driverName}</strong> מחר!</p>
+      <div style="background:#f8f8f8;border-radius:12px;padding:14px 18px;margin:0 0 16px;border-right:4px solid #f0c000">
+        <p style="margin:4px 0;font-size:14px;color:#555">תאריך: <strong style="color:#1a1a1a">${dateDisplay}</strong></p>
+        <p style="margin:4px 0;font-size:14px;color:#555">שעת יציאה: <strong style="color:#1a1a1a">${settings.departureTime}</strong></p>
       </div>
-      <p>האם תרצה/י לנסוע?</p>
+      <p style="margin:0 0 8px;font-size:14px;color:#555">האם תרצי לנסוע?</p>
     `,
     confirmUrl,
     cancelUrl,
@@ -121,9 +153,9 @@ async function sendDriverCancelEmail(member, date, settings) {
   const html = emailHtml({
     title: `אין נסיעה מחר`,
     bodyHtml: `
-      <p>שלום <strong>${member.name}</strong>,</p>
-      <p><strong>${settings.driverName}</strong> לא יוצא/ת מחר (${dateDisplay}).</p>
-      <p style="color:#636e72">אין צורך בפעולה מצידך.</p>
+      <p style="margin:0 0 12px">שלום <strong>${member.name}</strong>,</p>
+      <p style="margin:0 0 12px"><strong>${settings.driverName}</strong> לא יוצאת מחר (${dateDisplay}).</p>
+      <p style="margin:0;color:#aaa;font-size:14px">אין צורך בפעולה מצידך.</p>
     `,
   });
 

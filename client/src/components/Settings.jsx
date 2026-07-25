@@ -4,66 +4,55 @@ const API = '/api';
 const DAY_NAMES = { 0: 'ראשון', 1: 'שני', 2: 'שלישי', 3: 'רביעי', 4: 'חמישי' };
 const WORK_DAYS = [0, 1, 2, 3, 4];
 
-// Generate unique ID for new members
 const generateUniqueId = () => `member_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-// Validation helpers
 const validateName = (name) => {
   if (!name || !name.trim()) return 'שם הוא שדה חובה';
   if (name.trim().length < 2) return 'השם חייב להיות לפחות 2 תווים';
   return null;
 };
-
 const validateEmail = (email) => {
-  if (!email || !email.trim()) return null; // Email is optional
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email.trim())) return 'אנא הזן כתובת אימייל תקינה';
+  if (!email || !email.trim()) return null;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return 'אנא הזן כתובת אימייל תקינה';
   return null;
 };
-
 const validatePhone = (phone) => {
-  if (!phone || !phone.trim()) return null; // Phone is optional
-  const phoneRegex = /^[\d\s\-\+\(\)]+$/;
-  if (!phoneRegex.test(phone.trim())) return 'מספר הטלפון חייב להכיל רק ספרות ומקפים';
-  const digitsOnly = phone.replace(/\D/g, '');
-  if (digitsOnly.length < 9) return 'מספר הטלפון חייב להיות לפחות 9 ספרות';
-  if (digitsOnly.length > 15) return 'מספר הטלפון חייב להיות עד 15 ספרות';
+  if (!phone || !phone.trim()) return null;
+  if (!/^[\d\s\-\+\(\)]+$/.test(phone.trim())) return 'מספר הטלפון חייב להכיל רק ספרות ומקפים';
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 9) return 'מספר הטלפון חייב להיות לפחות 9 ספרות';
+  if (digits.length > 15) return 'מספר הטלפון חייב להיות עד 15 ספרות';
   return null;
 };
 
 export default function Settings({ members, settings, onBack, onMembersChange, onSettingsChange, showToast }) {
-  const [tab, setTab] = useState('members'); // 'members' | 'schedule' | 'general'
-  const [editingMember, setEditingMember] = useState(null); // null | member object
+  const [tab, setTab] = useState('members');
+  const [editingMember, setEditingMember] = useState(null);
   const [isNew, setIsNew] = useState(false);
   const [localSettings, setLocalSettings] = useState(settings || {});
   const [dragOverPriority, setDragOverPriority] = useState(null);
+  const [scheduleAddPopup, setScheduleAddPopup] = useState(null); // dayIdx or null
   const dragPriorityItem = useRef(null);
   const fileInputRef = useRef(null);
 
   // ── Members Tab ──────────────────────────────────────────
   async function handleSaveMember() {
-    // Validate name
     const nameError = validateName(editingMember.name);
     if (nameError) { showToast(nameError, 'error'); return; }
-    
-    // Validate email
     const emailError = validateEmail(editingMember.email);
     if (emailError) { showToast(emailError, 'error'); return; }
-    
-    // Validate phone
     const phoneError = validatePhone(editingMember.phone);
     if (phoneError) { showToast(phoneError, 'error'); return; }
-    
-    if (isNew) {editingMember.id = generateUniqueId();}
+
+    if (isNew) editingMember.id = generateUniqueId();
     const url = isNew ? `${API}/members` : `${API}/members/${editingMember.id}`;
-    const method = isNew ? 'POST' : 'PUT';
     const r = await fetch(url, {
-      method,
+      method: isNew ? 'POST' : 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(editingMember),
     });
     if (r.ok) {
-      showToast(isNew ? '✅ נוסף בהצלחה' : '✅ עודכן בהצלחה', 'success');
+      showToast(isNew ? 'נוסף בהצלחה' : 'עודכן בהצלחה', 'success');
       setEditingMember(null);
       onMembersChange();
     } else {
@@ -75,6 +64,7 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
     if (!confirm('למחוק את החבר/ה?')) return;
     await fetch(`${API}/members/${id}`, { method: 'DELETE' });
     showToast('נמחק', 'info');
+    setEditingMember(null);
     onMembersChange();
   }
 
@@ -89,30 +79,26 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
 
   // ── Schedule Tab ─────────────────────────────────────────
   function getPriorityList(dayIdx) {
-    return (localSettings.daySchedule?.[String(dayIdx)] || []);
+    return localSettings.daySchedule?.[String(dayIdx)] || [];
   }
-
   function setPriorityList(dayIdx, list) {
     setLocalSettings(prev => ({
       ...prev,
       daySchedule: { ...prev.daySchedule, [String(dayIdx)]: list },
-    })); 
+    }));
   }
 
   function handlePriorityDragStart(dayIdx, itemIdx) {
     dragPriorityItem.current = { dayIdx, itemIdx };
   }
-
   function handlePriorityDragOver(e, dayIdx, itemIdx) {
     e.preventDefault();
     setDragOverPriority({ dayIdx, itemIdx });
   }
-
   function handlePriorityDrop(dayIdx, toIdx) {
     if (!dragPriorityItem.current) return;
     const { dayIdx: fromDay, itemIdx: fromIdx } = dragPriorityItem.current;
     if (fromDay !== dayIdx || fromIdx === toIdx) { setDragOverPriority(null); return; }
-
     const list = [...getPriorityList(dayIdx)];
     const [moved] = list.splice(fromIdx, 1);
     list.splice(toIdx, 0, moved);
@@ -120,14 +106,13 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
     setDragOverPriority(null);
     dragPriorityItem.current = null;
   }
-
   function handleAddToPriority(dayIdx, memberId) {
     if (!memberId) return;
     const list = getPriorityList(dayIdx);
     if (list.includes(memberId)) { showToast('כבר ברשימה', 'error'); return; }
     setPriorityList(dayIdx, [...list, memberId]);
+    setScheduleAddPopup(null);
   }
-
   function handleRemoveFromPriority(dayIdx, memberId) {
     setPriorityList(dayIdx, getPriorityList(dayIdx).filter(id => id !== memberId));
   }
@@ -139,18 +124,9 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(localSettings),
       });
-      if (r.ok) {
-        console.log('Schedule saved:', localSettings);
-        showToast('✅ לוח הזמנים נשמר', 'success');
-        onSettingsChange();
-      } else {
-        console.error('Save failed, status:', r.status);
-        showToast('שגיאה בשמירה', 'error');
-      }
-    } catch (err) {
-      console.error('Error saving schedule:', err);
-      showToast('שגיאה בשמירה: ' + err.message, 'error');
-    }
+      if (r.ok) { showToast('השיבוץ נשמר', 'success'); onSettingsChange(); }
+      else showToast('שגיאה בשמירה', 'error');
+    } catch (err) { showToast('שגיאה: ' + err.message, 'error'); }
   }
 
   // ── General Tab ───────────────────────────────────────────
@@ -161,17 +137,9 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(localSettings),
       });
-      if (r.ok) {
-        showToast('✅ הגדרות נשמרו', 'success');
-        onSettingsChange();
-      } else {
-        console.error('Save failed, status:', r.status);
-        showToast('שגיאה בשמירה', 'error');
-      }
-    } catch (err) {
-      console.error('Error saving general settings:', err);
-      showToast('שגיאה בשמירה: ' + err.message, 'error');
-    }
+      if (r.ok) { showToast('הגדרות נשמרו', 'success'); onSettingsChange(); }
+      else showToast('שגיאה בשמירה', 'error');
+    } catch (err) { showToast('שגיאה: ' + err.message, 'error'); }
   }
 
   async function handleTestEmail() {
@@ -184,22 +152,20 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
       body: JSON.stringify({ email }),
     });
     const d = await r.json();
-    if (d.success) showToast('✅ מייל בדיקה נשלח!', 'success');
+    if (d.success) showToast('מייל בדיקה נשלח!', 'success');
     else showToast('שגיאה: ' + d.error, 'error');
   }
 
   // ── Render ────────────────────────────────────────────────
   return (
     <div className="settings-page">
-      <div className="settings-header">
-        <button className="btn-back" onClick={onBack}>←</button>
-        <h2>⚙️ הגדרות</h2>
-      </div>
 
-      <div className="settings-tabs">
-        <button className={`settings-tab${tab === 'members' ? ' active' : ''}`} onClick={() => setTab('members')}>👥 נוסעים</button>
-        <button className={`settings-tab${tab === 'schedule' ? ' active' : ''}`} onClick={() => setTab('schedule')}>📅 עדיפויות</button>
-        <button className={`settings-tab${tab === 'general' ? ' active' : ''}`} onClick={() => setTab('general')}>🔧 כללי</button>
+      {/* Tab bar */}
+      <div className="settings-tab-bar">
+        <button className={`settings-tab${tab === 'members' ? ' active' : ''}`} onClick={() => setTab('members')}>נוסעים</button>
+        <button className={`settings-tab${tab === 'schedule' ? ' active' : ''}`} onClick={() => setTab('schedule')}>שיבוץ</button>
+        <button className={`settings-tab${tab === 'general' ? ' active' : ''}`} onClick={() => setTab('general')}>כללי</button>
+        <button className="settings-back-btn" onClick={onBack} title="חזור">›</button>
       </div>
 
       <div className="settings-content">
@@ -209,76 +175,110 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
           <>
             {editingMember ? (
               <div className="member-editor">
-                <div className="member-editor-header">
-                  <h3>{isNew ? 'הוספת נוסע/ת' : 'עריכת נוסע/ת'}</h3>
-                  <div className="editor-actions">
-                    <button className="btn-primary" onClick={handleSaveMember}>שמור</button>
-                    <button className="btn-danger" onClick={() => setEditingMember(null)}>ביטול</button>
-                  </div>
-                </div>
-
-                {/* Avatar upload */}
-                <div className="avatar-upload-area">
-                  <div
-                    className="avatar-preview"
-                    style={{ background: editingMember.color }}
-                    onClick={() => fileInputRef.current?.click()}
-                    title="לחץ להעלאת תמונה"
-                  >
-                    {editingMember.avatar
-                      ? <img src={editingMember.avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
-                      : (editingMember.name?.slice(0, 2) || '?')}
-                  </div>
-                  <div>
-                    <div className="avatar-upload-hint">לחץ על האווטאר להעלאת תמונה</div>
-                    <div className="avatar-upload-hint" style={{ marginTop: 4 }}>מקסימום 1MB · JPG / PNG</div>
+                <div className="member-editor-top">
+                  {/* Avatar + upload hint on the right */}
+                  <div className="member-editor-avatar-wrap">
+                    <div
+                      className="member-editor-avatar"
+                      style={{ background: editingMember.color }}
+                      onClick={() => fileInputRef.current?.click()}
+                      title="לחץ להעלאת תמונה"
+                    >
+                      {editingMember.avatar
+                        ? <img src={editingMember.avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                        : editingMember.name?.slice(0, 2) || '?'
+                      }
+                    </div>
+                    <div className="avatar-upload-hint">לחץ על הפרופיל להעלאת תמונה</div>
+                    <div className="avatar-upload-hint">JPG/PNG – 1MB מקסימום</div>
                     {editingMember.avatar && (
-                      <button className="btn-small-remove" style={{ marginTop: 6 }} onClick={() => setEditingMember(p => ({ ...p, avatar: null }))}>
+                      <button
+                        style={{ fontSize: 11, color: '#e74c3c', background: 'none', border: 'none', cursor: 'pointer', marginTop: 4, fontFamily: 'inherit' }}
+                        onClick={() => setEditingMember(p => ({ ...p, avatar: null }))}
+                      >
                         הסר תמונה
                       </button>
                     )}
+                    <input ref={fileInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleAvatarUpload} />
                   </div>
-                  <input ref={fileInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleAvatarUpload} />
+
+                  {/* Save / Cancel on the left */}
+                  <div style={{ flex: 1 }}>
+                    <div className="member-editor-actions">
+                      <button className="btn-save" onClick={handleSaveMember}>שמור</button>
+                      <button className="btn-cancel-edit" onClick={() => setEditingMember(null)}>ביטול</button>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="field-group">
-                  <div className="field-row">
-                    <label>שם</label>
-                    <input value={editingMember.name} onChange={e => setEditingMember(p => ({ ...p, name: e.target.value }))} placeholder="שם הנוסע/ת" />
-                  </div>
-                  <div className="field-row">
-                    <label>מייל</label>
-                    <input type="email" value={editingMember.email} onChange={e => setEditingMember(p => ({ ...p, email: e.target.value }))} placeholder="email@example.com" dir="ltr" />
-                  </div>
-                  <div className="field-row">
-                    <label>טלפון</label>
-                    <input value={editingMember.phone} onChange={e => setEditingMember(p => ({ ...p, phone: e.target.value }))} placeholder="05X-XXXXXXX" dir="ltr" />
-                  </div>
-                  <div className="field-row">
-                    <label>צבע אווטאר</label>
-                    <input type="color" value={editingMember.color} onChange={e => setEditingMember(p => ({ ...p, color: e.target.value }))} />
-                  </div>
+                {/* Fields */}
+                <div className="field-row">
+                  <label className="field-label">:שם</label>
+                  <input
+                    className="field-input"
+                    value={editingMember.name}
+                    onChange={e => setEditingMember(p => ({ ...p, name: e.target.value }))}
+                    placeholder="שם הנוסע/ת"
+                  />
+                </div>
+                <div className="field-row">
+                  <label className="field-label">:מייל</label>
+                  <input
+                    className="field-input"
+                    type="email"
+                    dir="ltr"
+                    value={editingMember.email}
+                    onChange={e => setEditingMember(p => ({ ...p, email: e.target.value }))}
+                    placeholder="email@example.com"
+                  />
+                </div>
+                <div className="field-row">
+                  <label className="field-label">:טלפון</label>
+                  <input
+                    className="field-input"
+                    dir="ltr"
+                    value={editingMember.phone}
+                    onChange={e => setEditingMember(p => ({ ...p, phone: e.target.value }))}
+                    placeholder="05X-XXXXXXX"
+                  />
+                </div>
+                <div className="field-row">
+                  <label className="field-label">:צבע פרופיל</label>
+                  <input
+                    className="field-input"
+                    type="color"
+                    value={editingMember.color}
+                    onChange={e => setEditingMember(p => ({ ...p, color: e.target.value }))}
+                  />
                 </div>
 
                 {!editingMember.isDriver && !isNew && (
-                  <button className="btn-danger" onClick={() => handleDeleteMember(editingMember.id)}>
-                    🗑️ מחק נוסע/ת
+                  <button className="btn-delete-member" onClick={() => handleDeleteMember(editingMember.id)}>
+                    מחק נוסע/ת
                   </button>
                 )}
               </div>
             ) : (
               <>
                 {members.map(member => (
-                  <div key={member.id} className="member-card" onClick={() => { setEditingMember({ ...member }); setIsNew(false); }}>
-                    <div className="avatar-preview" style={{ background: member.color, width: 42, height: 42, fontSize: 14, flexShrink: 0, borderRadius: '50%', border: '2px solid rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, overflow: 'hidden' }}>
-                      {member.avatar ? <img src={member.avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : member.name?.slice(0, 2)}
+                  <div
+                    key={member.id}
+                    className="member-list-item"
+                    onClick={() => { setEditingMember({ ...member }); setIsNew(false); }}
+                  >
+                    <span className="member-list-chevron">‹</span>
+                    <div className="member-list-info">
+                      <div className="member-list-name">
+                        {member.name}{member.isDriver ? ' (נהגת)' : ''}
+                      </div>
+                      <div className="member-list-email">{member.email || 'אין מייל'}</div>
                     </div>
-                    <div className="member-card-info">
-                      <div className="member-card-name">{member.name}</div>
-                      <div className="member-card-email">{member.email || 'אין מייל'}</div>
+                    <div className="member-list-avatar" style={{ background: member.color }}>
+                      {member.avatar
+                        ? <img src={member.avatar} alt={member.name} />
+                        : member.name?.slice(0, 2)
+                      }
                     </div>
-                    {member.isDriver && <span className="driver-badge">נהגת</span>}
-                    <span style={{ color: '#636e72' }}>›</span>
                   </div>
                 ))}
                 <button
@@ -298,58 +298,77 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
         {/* ── SCHEDULE TAB ── */}
         {tab === 'schedule' && (
           <>
-            <p style={{ fontSize: 13, color: '#636e72', marginBottom: 16 }}>
-              גרור לשינוי סדר עדיפויות. הנוסעים הראשונים ישובצו אוטומטית לפי מספר המושבים.
-            </p>
-            {WORK_DAYS.map(dayIdx => {
-              const list = getPriorityList(dayIdx);
-              const notInList = members.filter(m => !m.isDriver && !list.includes(m.id));
-              return (
-                <div key={dayIdx} className="priority-day">
-                  <div className="priority-day-title">
-                    <span style={{ fontSize: 18 }}>{'📅'}</span>
-                    יום {DAY_NAMES[dayIdx]}
-                  </div>
-                  <ul className="priority-list">
-                    {list.map((memberId, idx) => {
-                      const m = members.find(x => x.id === memberId);
-                      const isOver = dragOverPriority?.dayIdx === dayIdx && dragOverPriority?.itemIdx === idx;
-                      return (
-                        <li
-                          key={memberId}
-                          className={`priority-item${isOver ? ' drag-over-priority' : ''}`}
-                          draggable
-                          onDragStart={() => handlePriorityDragStart(dayIdx, idx)}
-                          onDragOver={e => handlePriorityDragOver(e, dayIdx, idx)}
-                          onDrop={() => handlePriorityDrop(dayIdx, idx)}
-                        >
-                          <div className="priority-num">{idx + 1}</div>
-                          <div className="priority-color-dot" style={{ background: m?.color || '#888' }} />
-                          <span className="priority-member-name">{m?.name || memberId}</span>
-                          <button className="btn-small-remove" onClick={() => handleRemoveFromPriority(dayIdx, memberId)}>✕</button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {notInList.length > 0 && (
-                    <div className="priority-add-row">
-                      <select
-                        defaultValue=""
-                        onChange={e => { handleAddToPriority(dayIdx, e.target.value); e.target.value = ''; }}
-                      >
-                        <option value="" >+ הוסף נוסע/ת ליום זה</option>
-                        {notInList.map(m => (
-                          <option key={m.id} value={m.id}>{m.name}</option>
-                        ))}
-                      </select>
+            <div className="schedule-grid-container">
+            <div className="schedule-grid">
+              {WORK_DAYS.map(dayIdx => {
+                const list = getPriorityList(dayIdx);
+                const notInList = members.filter(m => !m.isDriver && !list.includes(m.id));
+                return (
+                  <div key={dayIdx} className="schedule-day-col">
+                    <div className="schedule-day-header">{DAY_NAMES[dayIdx]}</div>
+                    <div className="schedule-day-items">
+                      {list.map((memberId, idx) => {
+                        const m = members.find(x => x.id === memberId);
+                        const isOver = dragOverPriority?.dayIdx === dayIdx && dragOverPriority?.itemIdx === idx;
+                        return (
+                          <div
+                            key={memberId}
+                            className={`schedule-item${isOver ? ' drag-over-priority' : ''}`}
+                            draggable
+                            onDragStart={() => handlePriorityDragStart(dayIdx, idx)}
+                            onDragOver={e => handlePriorityDragOver(e, dayIdx, idx)}
+                            onDrop={() => handlePriorityDrop(dayIdx, idx)}
+                            onDoubleClick={() => handleRemoveFromPriority(dayIdx, memberId)}
+                            title="לחץ פעמיים להסרה"
+                          >
+                            <span className="schedule-item-num">.{idx + 1}</span>
+                            <span className="schedule-item-dot" style={{ background: m?.color || '#888' }} />
+                            <span className="schedule-item-name">{m?.name || memberId}</span>
+                          </div>
+                        );
+                      })}
                     </div>
-                  )}
-                </div>
-              );
-            })}
-            <button className="btn-primary" onClick={handleSaveSchedule} style={{ width: '100%', marginTop: 8 }}>
-              💾 שמור לוח עדיפויות
+                    {notInList.length > 0 && (
+                      <button className="schedule-add-btn" onClick={() => setScheduleAddPopup(dayIdx)}>
+                        + הוסף
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            </div>
+
+            <button className="btn-save-schedule" onClick={handleSaveSchedule}>
+              שמור שיבוץ נוכחי
             </button>
+
+            {/* Add member popup */}
+            {scheduleAddPopup !== null && (
+              <div className="schedule-add-popup" onClick={() => setScheduleAddPopup(null)}>
+                <div className="schedule-add-popup-inner" onClick={e => e.stopPropagation()}>
+                  <div className="schedule-add-popup-title">
+                    הוסף ל{DAY_NAMES[scheduleAddPopup]}
+                  </div>
+                  {members
+                    .filter(m => !m.isDriver && !getPriorityList(scheduleAddPopup).includes(m.id))
+                    .map(m => (
+                      <div key={m.id} className="schedule-popup-item" onClick={() => handleAddToPriority(scheduleAddPopup, m.id)}>
+                        <span style={{ fontSize: 14 }}>{m.name}</span>
+                        <div style={{
+                          width: 28, height: 28, borderRadius: '50%', background: m.color,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          fontSize: 11, fontWeight: 700, color: '#fff', overflow: 'hidden', flexShrink: 0,
+                        }}>
+                          {m.avatar ? <img src={m.avatar} alt={m.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : m.name?.slice(0, 2)}
+                        </div>
+                      </div>
+                    ))
+                  }
+                  <button className="schedule-popup-close" onClick={() => setScheduleAddPopup(null)}>סגור</button>
+                </div>
+              </div>
+            )}
           </>
         )}
 
@@ -357,19 +376,29 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
         {tab === 'general' && (
           <>
             <div className="settings-section-title">פרטי נסיעה</div>
-            <div className="field-group">
-              <div className="general-row">
-                <div className="field-row">
-                  <label>שעת יציאה</label>
+
+            <div className="two-col-row">
+              <div>
+                <div className="general-field">
+                  <label>שעת יציאה:</label>
+                </div>
+                <div className="general-select-wrap">
+                  <span className="general-select-chevron">∨</span>
                   <input
                     type="time"
                     value={localSettings.departureTime || '07:30'}
                     onChange={e => setLocalSettings(p => ({ ...p, departureTime: e.target.value }))}
                     dir="ltr"
+                    style={{ textAlign: 'right' }}
                   />
                 </div>
-                <div className="field-row">
-                  <label>מושבים בנסיעה</label>
+              </div>
+              <div>
+                <div className="general-field">
+                  <label>מושבים בנסיעה:</label>
+                </div>
+                <div className="general-select-wrap">
+                  <span className="general-select-chevron">∨</span>
                   <select
                     value={localSettings.carSeats || 4}
                     onChange={e => setLocalSettings(p => ({ ...p, carSeats: parseInt(e.target.value) }))}
@@ -383,46 +412,37 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
             </div>
 
             <div className="settings-section-title">הגדרות מייל</div>
-            <div className="field-group">
-              <div className="field-row">
-                <label>שעת שליחת מיילים (ערב לפני הנסיעה)</label>
-                <select
-                  value={localSettings.emailSendHour ?? 20}
-                  onChange={e => setLocalSettings(p => ({ ...p, emailSendHour: parseInt(e.target.value) }))}
-                >
-                  {[16,17,18,19,20,21,22].map(h => (
-                    <option key={h} value={h}>{h}:00</option>
-                  ))}
-                </select>
-              </div>
-              <div className="field-row">
-                <label>כתובת URL של האפליקציה (מופיעה בלינקים במייל)</label>
-                <input
-                  value={localSettings.appUrl || 'http://localhost:3001'}
-                  onChange={e => setLocalSettings(p => ({ ...p, appUrl: e.target.value }))}
-                  placeholder="http://localhost:3001"
-                  dir="ltr"
-                />
-              </div>
-            </div>
 
-            <div className="field-group">
-              <button className="btn-primary" onClick={handleSaveGeneral}>💾 שמור הגדרות</button>
-              <button
-                className="btn-reset"
-                style={{ background: 'rgba(116,185,255,0.1)', color: '#74b9ff', border: '1.5px solid rgba(116,185,255,0.3)', borderRadius: 10, padding: '11px', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}
-                onClick={handleTestEmail}
+            <div className="general-field">
+              <label>שעת שליחת מיילים (יום לפני היציאה):</label>
+            </div>
+            <div className="general-select-wrap">
+              <span className="general-select-chevron">∨</span>
+              <select
+                value={localSettings.emailSendHour ?? 20}
+                onChange={e => setLocalSettings(p => ({ ...p, emailSendHour: parseInt(e.target.value) }))}
               >
-                📧 שלח מייל בדיקה
-              </button>
+                {[16,17,18,19,20,21,22].map(h => (
+                  <option key={h} value={h}>{String(h).padStart(2,'0')}:30</option>
+                ))}
+              </select>
             </div>
 
-            <div className="settings-section-title" style={{ marginTop: 24 }}>מידע</div>
-            <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 10, padding: 14, fontSize: 13, color: '#636e72', lineHeight: 1.7 }}>
-              <p>🚗 <strong>ניהול נסיעות</strong></p>
-              <p>מיילי אישור נשלחים אוטומטית בשעה שהגדרת, ערב לפני כל יום עבודה.</p>
-              <p>כשנוסע/ת מבטל/ת — המערכת מוצאת את הבא/ה בתור ושולחת לו/ה מייל הזמנה.</p>
+            <div className="general-field" style={{ marginTop: 8 }}>
+              <label>כתובת ה URL של האפליקציה (מופיע בלינקים במייל):</label>
             </div>
+            <div className="general-select-wrap">
+              <span className="general-select-chevron">∨</span>
+              <input
+                value={localSettings.appUrl || 'http://localhost:3001'}
+                onChange={e => setLocalSettings(p => ({ ...p, appUrl: e.target.value }))}
+                placeholder="http://localhost:3001"
+                dir="ltr"
+              />
+            </div>
+
+            <button className="btn-save-general" onClick={handleSaveGeneral}>שמור הגדרות</button>
+            <button className="btn-test-email" onClick={handleTestEmail}>שלח מייל בדיקה</button>
           </>
         )}
 

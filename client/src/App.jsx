@@ -3,6 +3,7 @@ import CarView from './components/CarView';
 import DayNav from './components/DayNav';
 import Bench from './components/Bench';
 import Settings from './components/Settings';
+import settingsIcon from '../assets/images/settings.png';
 
 const API = '/api';
 
@@ -29,13 +30,12 @@ export default function App() {
   const [ride, setRide] = useState(null);
   const [members, setMembers] = useState([]);
   const [settings, setSettings] = useState(null);
-  const [view, setView] = useState('car'); // 'car' | 'settings'
+  const [view, setView] = useState('car');
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState(null);
-  const [dragItem, setDragItem] = useState(null); // { memberId, source: 'bench' | seatIndex }
+  const [dragItem, setDragItem] = useState(null);
 
   const showToast = (msg, type = 'info') => {
-
     setToast({ msg, type });
     setTimeout(() => setToast(null), 3500);
   };
@@ -70,12 +70,9 @@ export default function App() {
 
   const getMember = (id) => members.find(m => m.id === id);
 
-  // Seat drop handler
   const handleDropOnSeat = async (seatIndex) => {
     if (!dragItem) return;
     const { memberId, source } = dragItem;
-
-    // Dropping back to same seat - noop
     if (source === seatIndex) { setDragItem(null); return; }
 
     setLoading(true);
@@ -90,7 +87,6 @@ export default function App() {
     finally { setLoading(false); setDragItem(null); }
   };
 
-  // Drop on bench = remove from seat
   const handleDropOnBench = async () => {
     if (!dragItem || dragItem.source === 'bench') { setDragItem(null); return; }
     const seatIndex = dragItem.source;
@@ -114,7 +110,7 @@ export default function App() {
         body: JSON.stringify({ active }),
       });
       setRide(await r.json());
-      showToast(active ? '🚗 הנסיעה פעילה' : '❌ הנסיעה בוטלה', active ? 'success' : 'error');
+      showToast(active ? 'הנסיעה פעילה' : 'הנסיעה בוטלה', active ? 'success' : 'error');
     } catch { showToast('שגיאה', 'error'); }
   };
 
@@ -124,7 +120,7 @@ export default function App() {
       const r = await fetch(`${API}/email/send/${currentDate}`, { method: 'POST' });
       const data = await r.json();
       if (data.error) throw new Error(data.error);
-      showToast(`✅ נשלחו ${data.sent} מיילים בהצלחה`, 'success');
+      showToast(`נשלחו ${data.sent} מיילים בהצלחה`, 'success');
       fetchRide(currentDate);
     } catch (e) { showToast('שגיאה בשליחת מיילים: ' + e.message, 'error'); }
   };
@@ -136,20 +132,25 @@ export default function App() {
     showToast('הנסיעה אופסה', 'info');
   };
 
-  // Members in bench = eligible for today but not in seats
   const benchMembers = (() => {
     if (!ride) return [];
     const { dayPriority = [], seats = [], statuses = {} } = ride;
     const inSeats = new Set(seats.filter(Boolean));
-    // Show members who are in the day's priority list but not seated, and not cancelled
     return dayPriority
       .filter(id => !inSeats.has(id) && statuses[id] !== 'cancelled')
       .map(getMember)
       .filter(Boolean);
   })();
 
+  const allRideMembers = (() => {
+    if (!ride) return [];
+    const { dayPriority = [] } = ride;
+    return dayPriority.map(getMember).filter(Boolean);
+  })();
+
   const isPast = currentDate < todayStr();
   const isToday = currentDate === todayStr();
+  const driver = members.find(m => m.isDriver);
 
   if (view === 'settings') {
     return (
@@ -162,97 +163,123 @@ export default function App() {
           onSettingsChange={fetchSettings}
           showToast={showToast}
         />
-        {toast && (
-          <div className={`toast toast-${toast.type}`}>{toast.msg}</div>
-        )}
+        {toast && <div className={`toast toast-${toast.type}`}>{toast.msg}</div>}
       </>
     );
   }
 
+  const confirmedCount = ride ? Object.values(ride.statuses || {}).filter(s => s === 'confirmed').length : 0;
+  const cancelledCount = ride ? Object.values(ride.statuses || {}).filter(s => s === 'cancelled').length : 0;
+  const pendingCount   = ride ? Object.values(ride.statuses || {}).filter(s => s === 'pending').length : 0;
+
   return (
-    <div className="app">
-      <header className="app-header">
-        <div className="header-left">
-          <span className="header-car">🚗</span>
-          <div>
-            <h1>ניהול נסיעות</h1>
-            {settings && <p className="header-sub">{settings.driverName} · {settings.departureTime}</p>}
+    <div className="app-layout">
+
+      {/* Right sidebar */}
+      <div className="app-sidebar">
+        {/* <div
+          className="sidebar-driver-avatar"
+          style={{ background: driver?.color || '#888' }}
+          onClick={() => setView('settings')}
+          title={driver?.name}
+        >
+          {driver?.avatar
+            ? <img src={driver.avatar} alt={driver.name} />
+            : driver?.name?.slice(0, 2) || '?'
+          }
+        </div> */}
+
+        <button className="sidebar-settings-btn" onClick={() => setView('settings')} title="הגדרות">
+          <img src={settingsIcon} alt="הגדרות" />
+        </button>
+
+        {settings?.driverName && (
+          <div className="sidebar-driver-label">
+            נהג/ת:<br />{settings.driverName}
           </div>
-        </div>
-        <button className="btn-icon" onClick={() => setView('settings')} title="הגדרות">⚙️</button>
-      </header>
+        )}
+      </div>
 
-      <DayNav
-        currentDate={currentDate}
-        onPrev={() => setCurrentDate(prevWorkday(currentDate))}
-        onNext={() => setCurrentDate(nextWorkday(currentDate))}
-        onToday={() => setCurrentDate(todayStr())}
-        isToday={isToday}
-      />
+      <div className="app-main">
+        <DayNav
+          currentDate={currentDate}
+          onPrev={() => setCurrentDate(prevWorkday(currentDate))}
+          onNext={() => setCurrentDate(nextWorkday(currentDate))}
+          onToday={() => setCurrentDate(todayStr())}
+          isToday={isToday}
+        />
 
-      {ride && (
-        <>
-          {!ride.driverActive && (
-            <div className="no-ride-banner">❌ אין נסיעה היום</div>
-          )}
+        {ride && (
+          <>
+            {!ride.driverActive && (
+              <div className="no-ride-banner">אין נסיעה היום</div>
+            )}
 
-          <CarView
-            ride={ride}
-            members={members}
-            getMember={getMember}
-            dragItem={dragItem}
-            setDragItem={setDragItem}
-            onDropOnSeat={handleDropOnSeat}
-            isPast={isPast}
-          />
-
-          <div className="bench-section">
-            <div className="bench-label">ממתינים לנסיעה</div>
-            <Bench
-              members={benchMembers}
-              statuses={ride.statuses}
+            <CarView
+              ride={ride}
+              members={members}
+              getMember={getMember}
               dragItem={dragItem}
               setDragItem={setDragItem}
-              onDropOnBench={handleDropOnBench}
+              onDropOnSeat={handleDropOnSeat}
               isPast={isPast}
             />
-          </div>
 
-          {!isPast && (
-            <div className="action-bar">
-              <button
-                className={`btn-driver ${ride.driverActive ? 'active' : 'inactive'}`}
-                onClick={handleToggleDriver}
-              >
-                {ride.driverActive ? '🚗 אני נוסעת מחר' : '❌ אני לא נוסעת מחר'}
-              </button>
+            <div className="bench-section">
+              <div className="bench-label">ממתינים לנסיעה</div>
+              <Bench
+                members={benchMembers}
+                allRideMembers={allRideMembers}
+                statuses={ride.statuses}
+                dragItem={dragItem}
+                setDragItem={setDragItem}
+                onDropOnBench={handleDropOnBench}
+                isPast={isPast}
+              />
+            </div>
 
-              <div className="action-row">
-                <button className="btn-email" onClick={handleSendEmails} disabled={!ride.driverActive}>
-                  📧 שלח מיילים לאישור
-                </button>
-                <button className="btn-reset" onClick={handleResetRide}>
-                  🔄 אפס לברירת מחדל
-                </button>
+            {!isPast && (
+              <div className="action-bar">
+                <div className="driver-toggle-row">
+                  <button
+                    className={`btn-driver-confirm${ride.driverActive ? ' active' : ''}`}
+                    onClick={() => !ride.driverActive && handleToggleDriver()}
+                  >
+                    <span className="driver-toggle-icon">✓</span>
+                    אני נוסעת מחר
+                  </button>
+                  <button
+                    className={`btn-driver-cancel${!ride.driverActive ? ' active' : ''}`}
+                    onClick={() => ride.driverActive && handleToggleDriver()}
+                  >
+                    <span className="driver-toggle-icon">✗</span>
+                    אני לא נוסעת מחר
+                  </button>
+                </div>
+
+                <div className="action-row">
+                  <button className="btn-email" onClick={handleSendEmails} disabled={!ride.driverActive}>
+                    שלח מיילים לאישור
+                  </button>
+                  <button className="btn-reset" onClick={handleResetRide}>
+                    אפס נסיעה
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {ride.emailsSent && (
-            <div className="email-status-bar">
-              📬 מיילים נשלחו · {Object.values(ride.statuses).filter(s => s === 'confirmed').length} אישרו ·{' '}
-              {Object.values(ride.statuses).filter(s => s === 'cancelled').length} ביטלו ·{' '}
-              {Object.values(ride.statuses).filter(s => s === 'pending').length} ממתינים
-            </div>
-          )}
-        </>
-      )}
+            {ride.emailsSent && (
+              <div className="email-status-bar">
+                מיילים נשלחו: {confirmedCount} אישר - {cancelledCount} ביטל - {pendingCount} ממתינים
+              </div>
+            )}
+          </>
+        )}
+      </div>
 
+      
       {loading && <div className="loading-overlay"><div className="spinner" /></div>}
-
-      {toast && (
-        <div className={`toast toast-${toast.type}`}>{toast.msg}</div>
-      )}
+      {toast && <div className={`toast toast-${toast.type}`}>{toast.msg}</div>}
     </div>
   );
 }

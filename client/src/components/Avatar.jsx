@@ -1,35 +1,30 @@
-export default function Avatar({ member, status, size = 'normal', draggable = false, onDragStart, onDragEnd, isDragging }) {
+export default function Avatar({ member, status, size = 60, draggable = false, onDragStart, onDragEnd, isDragging }) {
   if (!member) return null;
 
-  const initials = member.name
-    ? member.name.slice(0, 2)
-    : '??';
+  const initials = member.name ? member.name.slice(0, 2) : '??';
+  const isCancelled = status === 'cancelled';
 
-  const sizeStyle = size === 'bench'
-    ? { width: 52, height: 52, fontSize: 16 }
-    : { width: 72, height: 72, fontSize: 22 };
-
-  const ringClass = status && ['confirmed','pending','cancelled','invited'].includes(status)
+  const ringClass = status && ['confirmed', 'pending', 'cancelled', 'invited'].includes(status)
     ? `avatar-ring ${status}`
     : '';
-
-  const dotEmoji = { confirmed: '✅', pending: '⏳', cancelled: '❌', invited: '📩' }[status];
 
   return (
     <div
       className={`avatar${isDragging ? ' dragging' : ''}`}
-      style={{ background: member.color, ...sizeStyle }}
-      draggable={draggable}
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.35) }}
+      draggable={draggable && !isCancelled}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       title={`${member.name}${status ? ' · ' + statusLabel(status) : ''}`}
     >
-      {member.avatar
-        ? <img src={member.avatar} alt={member.name} />
-        : initials
-      }
+      <div className="avatar-inner" style={{ background: member.color }}>
+        {member.avatar
+          ? <img src={member.avatar} alt={member.name} />
+          : initials
+        }
+        {isCancelled && <div className="avatar-cancelled-overlay" />}
+      </div>
       {ringClass && <div className={ringClass} />}
-      {dotEmoji && <div className={`avatar-status-dot ${status}`}>{dotEmoji}</div>}
       <span className="avatar-name">{member.name}</span>
     </div>
   );

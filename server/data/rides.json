@@ -393,17 +393,807 @@
     "dayOfWeek": 4,
     "driverActive": true,
     "seats": [
-      "5",
-      "6",
-      "3",
-      "member_1778514569545_3zd620bx1"
+      null,
+      "2",
+      "member_1778532507379_30ix17sjh",
+      "member_1778781216570_cxag7sx4f"
     ],
     "statuses": {
+      "2": "confirmed",
+      "3": "cancelled",
+      "5": "bench",
+      "6": "bench",
+      "member_1778514569545_3zd620bx1": "bench",
+      "member_1778781216570_cxag7sx4f": "pending",
+      "member_1778532507379_30ix17sjh": "pending"
+    },
+    "tokens": {
+      "844e073a-7535-4c48-b7e0-a5d06499b5c6": {
+        "memberId": "3",
+        "date": "2026-05-14",
+        "used": true
+      },
+      "7e444f9e-eea5-4f59-83ca-0d47892c38ff": {
+        "memberId": "2",
+        "date": "2026-05-14",
+        "used": true
+      },
+      "a745fd09-6349-43e0-8989-e9a078b7eea6": {
+        "memberId": "member_1778532507379_30ix17sjh",
+        "date": "2026-05-14"
+      },
+      "6fc21f2d-5a77-4a5b-a437-ae23f29d0cd7": {
+        "memberId": "member_1778781216570_cxag7sx4f",
+        "date": "2026-05-14"
+      }
+    },
+    "emailsSent": true,
+    "notes": ""
+  },
+  "2026-05-17": {
+    "date": "2026-05-17",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "2",
+      null,
+      null,
+      null
+    ],
+    "statuses": {
+      "2": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-18": {
+    "date": "2026-05-18",
+    "dayOfWeek": 1,
+    "driverActive": false,
+    "seats": [
+      null,
+      "3",
+      null,
+      "member_1779141693331_guxuog8xu"
+    ],
+    "statuses": {
+      "2": "bench",
       "3": "scheduled",
-      "5": "scheduled",
+      "4": "bench",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-13": {
+    "date": "2026-05-13",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "6",
+      "3",
+      "member_1778514569545_3zd620bx1",
+      "2"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
       "6": "scheduled",
       "member_1778514569545_3zd620bx1": "scheduled"
     },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-19": {
+    "date": "2026-05-19",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "member_1779141693331_guxuog8xu",
+      null
+    ],
+    "statuses": {
+      "2": "bench",
+      "3": "bench",
+      "4": "bench",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-24": {
+    "date": "2026-05-24",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "member_1778792095528_26axskwcb",
+      "2"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "bench",
+      "4": "bench",
+      "member_1778792095528_26axskwcb": "scheduled",
+      "member_1778532507379_30ix17sjh": "bench",
+      "member_1778781216570_cxag7sx4f": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-21": {
+    "date": "2026-05-21",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "member_1778532507379_30ix17sjh": "bench",
+      "member_1778781216570_cxag7sx4f": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-20": {
+    "date": "2026-05-20",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-25": {
+    "date": "2026-05-25",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "4"
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "4": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-26": {
+    "date": "2026-05-26",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "4",
+      "2"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "bench",
+      "4": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-28": {
+    "date": "2026-05-28",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "member_1778532507379_30ix17sjh": "bench",
+      "member_1778781216570_cxag7sx4f": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-02": {
+    "date": "2026-06-02",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "4",
+      "2"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "bench",
+      "4": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-04": {
+    "date": "2026-06-04",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "member_1778532507379_30ix17sjh": "bench",
+      "member_1778781216570_cxag7sx4f": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-27": {
+    "date": "2026-05-27",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      null,
+      null
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-05-31": {
+    "date": "2026-05-31",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "member_1778792095528_26axskwcb",
+      "2",
+      "3",
+      "member_1778532507379_30ix17sjh"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "bench",
+      "member_1778792095528_26axskwcb": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "bench",
+      "member_1779141693331_guxuog8xu": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-01": {
+    "date": "2026-06-01",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "4",
+      "member_1779141693331_guxuog8xu",
+      null
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-10": {
+    "date": "2026-06-10",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      null,
+      null
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-11": {
+    "date": "2026-06-11",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      "member_1778532507379_30ix17sjh",
+      "member_1778781216570_cxag7sx4f"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-14": {
+    "date": "2026-06-14",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "member_1778792095528_26axskwcb",
+      "2",
+      "3",
+      "member_1778532507379_30ix17sjh"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "bench",
+      "member_1778792095528_26axskwcb": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "bench",
+      "member_1779141693331_guxuog8xu": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-15": {
+    "date": "2026-06-15",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "4",
+      "member_1779141693331_guxuog8xu",
+      null
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-18": {
+    "date": "2026-06-18",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      "member_1778532507379_30ix17sjh",
+      "member_1778781216570_cxag7sx4f"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-22": {
+    "date": "2026-06-22",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "4",
+      "member_1779141693331_guxuog8xu",
+      null
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-24": {
+    "date": "2026-06-24",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      null,
+      null
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-28": {
+    "date": "2026-06-28",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "member_1778792095528_26axskwcb",
+      "2",
+      "3",
+      "member_1778532507379_30ix17sjh"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "bench",
+      "member_1778792095528_26axskwcb": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "bench",
+      "member_1779141693331_guxuog8xu": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-29": {
+    "date": "2026-06-29",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "4",
+      "member_1779141693331_guxuog8xu",
+      null
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-06": {
+    "date": "2026-07-06",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "4",
+      "member_1779141693331_guxuog8xu",
+      null
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-07": {
+    "date": "2026-07-07",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "4",
+      "2",
+      "3",
+      "member_1779141693331_guxuog8xu"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-15": {
+    "date": "2026-07-15",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      null,
+      null
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-16": {
+    "date": "2026-07-16",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      "member_1778532507379_30ix17sjh",
+      "member_1778781216570_cxag7sx4f"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-26": {
+    "date": "2026-07-26",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "member_1778792095528_26axskwcb",
+      "2",
+      "3",
+      "member_1778532507379_30ix17sjh"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "bench",
+      "member_1778792095528_26axskwcb": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "bench",
+      "member_1779141693331_guxuog8xu": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-27": {
+    "date": "2026-07-27",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "4",
+      "member_1779141693331_guxuog8xu",
+      null
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-28": {
+    "date": "2026-07-28",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "4",
+      "2",
+      "3",
+      "member_1779141693331_guxuog8xu"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-08-03": {
+    "date": "2026-08-03",
+    "dayOfWeek": 1,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "4",
+      "member_1779141693331_guxuog8xu",
+      null
+    ],
+    "statuses": {
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-08-04": {
+    "date": "2026-08-04",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "4",
+      "2",
+      "3",
+      "member_1779141693331_guxuog8xu"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-23": {
+    "date": "2026-06-23",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "4",
+      "2",
+      "3",
+      "member_1779141693331_guxuog8xu"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-25": {
+    "date": "2026-06-25",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      "member_1778532507379_30ix17sjh",
+      "member_1778781216570_cxag7sx4f"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-06-30": {
+    "date": "2026-06-30",
+    "dayOfWeek": 2,
+    "driverActive": true,
+    "seats": [
+      "4",
+      "2",
+      "3",
+      "member_1779141693331_guxuog8xu"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "scheduled",
+      "member_1779141693331_guxuog8xu": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-01": {
+    "date": "2026-07-01",
+    "dayOfWeek": 3,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      null,
+      null
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-02": {
+    "date": "2026-07-02",
+    "dayOfWeek": 4,
+    "driverActive": true,
+    "seats": [
+      "3",
+      "2",
+      "member_1778532507379_30ix17sjh",
+      "member_1778781216570_cxag7sx4f"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "scheduled"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-05": {
+    "date": "2026-07-05",
+    "dayOfWeek": 0,
+    "driverActive": true,
+    "seats": [
+      "member_1778792095528_26axskwcb",
+      "2",
+      "3",
+      "member_1778532507379_30ix17sjh"
+    ],
+    "statuses": {
+      "2": "scheduled",
+      "3": "scheduled",
+      "4": "bench",
+      "member_1778792095528_26axskwcb": "scheduled",
+      "member_1778532507379_30ix17sjh": "scheduled",
+      "member_1778781216570_cxag7sx4f": "bench",
+      "member_1779141693331_guxuog8xu": "bench"
+    },
+    "tokens": {},
+    "emailsSent": false,
+    "notes": ""
+  },
+  "2026-07-25": {
+    "date": "2026-07-25",
+    "dayOfWeek": 6,
+    "driverActive": true,
+    "seats": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "statuses": {},
     "tokens": {},
     "emailsSent": false,
     "notes": ""

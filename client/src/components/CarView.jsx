@@ -1,107 +1,104 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Avatar from './Avatar';
+import carImg from '../../assets/images/car.png';
 
-// Seat labels (Israeli right-hand drive: driver is front-right)
-const SEAT_META = [
-  { id: 0, label: 'קדמי שמאל' },
-  { id: 1, label: 'אחורי ימין' },
-  { id: 2, label: 'אחורי אמצע' },
-  { id: 3, label: 'אחורי שמאל' },
-];
+// Seat positions as % of car image (left/top = center of avatar)
+// car.png: top-down view, driver (steering wheel) is front-LEFT
+const SEAT_POSITIONS = {
+  driver: { left: '31%', top: '40%' },
+  0: { left: '66%', top: '40%' }, // front-right passenger
+  1: { left: '69%', top: '73%' }, // rear-right
+  2: { left: '49%', top: '72%' }, // rear-center
+  3: { left: '28%', top: '73%' }, // rear-left
+};
+
+function useAvatarSize() {
+  const getSize = () => {
+    const w = window.innerWidth;
+    if (w <= 480) return 46;
+    if (w <= 768) return 56;
+    if (w <= 1024) return 64;
+    return 70;
+  };
+  const [size, setSize] = useState(getSize);
+  useEffect(() => {
+    const handler = () => setSize(getSize());
+    window.addEventListener('resize', handler);
+    return () => window.removeEventListener('resize', handler);
+  }, []);
+  return size;
+}
 
 export default function CarView({ ride, members, getMember, dragItem, setDragItem, onDropOnSeat, isPast }) {
   const [dragOverSeat, setDragOverSeat] = useState(null);
+  const AVATAR_SIZE = useAvatarSize();
 
   const { seats = [], statuses = {}, driverActive = true } = ride;
   const driver = members.find(m => m.isDriver);
 
-  // Determine which seat indices to show based on car size
-  const numSeats = seats.length;
-  const visibleSeats = SEAT_META.slice(0, numSeats);
+  const numSeats = seats.length; // 2, 3, or 4
+  // Visible passenger seats: seat 0 always; seats 1,2,3 by count
+  const passengerSeatIds = Array.from({ length: numSeats }, (_, i) => i);
 
-  // Front row: seat 0 + driver
-  // Back row: seats 1, 2, 3 (up to numSeats)
-  const frontSeats = visibleSeats.filter(s => s.id === 0);
-  const backSeats = visibleSeats.filter(s => s.id !== 0);
-
-  function handleDragOver(e, seatIdx) {
+  function handleDragOver(e, seatId) {
     e.preventDefault();
-    setDragOverSeat(seatIdx);
+    setDragOverSeat(seatId);
   }
-
-  function handleDrop(e, seatIdx) {
+  function handleDrop(e, seatId) {
     e.preventDefault();
     setDragOverSeat(null);
-    onDropOnSeat(seatIdx);
+    onDropOnSeat(seatId);
   }
+  function handleDragLeave() { setDragOverSeat(null); }
 
-  function handleDragLeave() {
-    setDragOverSeat(null);
-  }
-
-  function handleSeatDragStart(memberId, seatIdx) {
-    setDragItem({ memberId, source: seatIdx });
-  }
-
-  function renderSeat(seatMeta) {
-    const memberId = seats[seatMeta.id];
+  function renderSeatAt(seatId, pos, isDriverSeat = false) {
+    const memberId = isDriverSeat ? (driver?.id || null) : seats[seatId];
     const member = memberId ? getMember(memberId) : null;
     const status = memberId ? statuses[memberId] : null;
-    const isOver = dragOverSeat === seatMeta.id;
-    const isDraggingThis = dragItem?.source === seatMeta.id;
+    const isOver = !isDriverSeat && dragOverSeat === seatId;
+    const isDraggingThis = !isDriverSeat && dragItem?.source === seatId;
 
     return (
       <div
-        key={seatMeta.id}
-        className={`seat${isOver ? ' drag-over' : ''}`}
-        onDragOver={e => handleDragOver(e, seatMeta.id)}
-        onDrop={e => handleDrop(e, seatMeta.id)}
-        onDragLeave={handleDragLeave}
+        key={isDriverSeat ? 'driver' : seatId}
+        className={`seat-overlay${isDriverSeat ? ' seat-driver' : ` seat-pos-${seatId}`}${isOver ? ' drag-over' : ''}`}
+        style={{ left: pos.left, top: pos.top }}
+        onDragOver={isDriverSeat ? undefined : e => handleDragOver(e, seatId)}
+        onDrop={isDriverSeat ? undefined : e => handleDrop(e, seatId)}
+        onDragLeave={isDriverSeat ? undefined : handleDragLeave}
       >
         {member ? (
           <Avatar
             member={member}
             status={status}
-            draggable={!isPast}
+            size={AVATAR_SIZE}
+            draggable={!isDriverSeat && !isPast}
             isDragging={isDraggingThis}
-            onDragStart={() => handleSeatDragStart(memberId, seatMeta.id)}
+            onDragStart={() => setDragItem({ memberId: member.id, source: seatId })}
             onDragEnd={() => setDragItem(null)}
           />
         ) : (
-          <span className="seat-empty-icon">🪑</span>
+          !isDriverSeat && <div className="seat-empty-placeholder" />
         )}
-        <span className="seat-label">{seatMeta.label}</span>
       </div>
     );
   }
 
   return (
     <div className="car-wrapper">
-      <div className={`car-body${!driverActive ? ' driver-inactive' : ''}`}>
-        <div className="car-windshield" />
+      <div
+        className="car-image-container"
+        style={{ opacity: driverActive ? 1 : 0.5 }}
+      >
+        <img src={carImg} alt="מכונית" className="car-img" />
 
-        {/* Front row: passenger + driver */}
-        <div className="car-seats-row">
-          {frontSeats.map(renderSeat)}
-          {/* Driver seat - always occupied, not draggable */}
-          <div className="seat driver-seat">
-            {driver ? (
-              <Avatar member={driver} draggable={false} />
-            ) : (
-              <span style={{ fontSize: 28 }}>🚗</span>
-            )}
-            <span className="seat-label">נהגת</span>
-          </div>
-        </div>
+        {/* Driver seat */}
+        {renderSeatAt('driver', SEAT_POSITIONS.driver, true)}
 
-        {/* Back row */}
-        {backSeats.length > 0 && (
-          <div className="car-seats-row back-row">
-            {backSeats.map(renderSeat)}
-          </div>
+        {/* Passenger seats */}
+        {passengerSeatIds.map(id =>
+          renderSeatAt(id, SEAT_POSITIONS[id], false)
         )}
-
-        <div className="car-rear-window" />
       </div>
     </div>
   );

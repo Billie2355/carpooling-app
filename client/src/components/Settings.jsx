@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import smallArrow from '../../assets/images/small-arrow.png';
 
 const API = '/api';
 const DAY_NAMES = { 0: 'ראשון', 1: 'שני', 2: 'שלישי', 3: 'רביעי', 4: 'חמישי' };
@@ -34,6 +35,8 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
   const [scheduleAddPopup, setScheduleAddPopup] = useState(null); // dayIdx or null
   const dragPriorityItem = useRef(null);
   const fileInputRef = useRef(null);
+  const departureTime = localSettings.departureTime || '07:30';
+  const [departureHour = '07', departureMinute = '30'] = departureTime.split(':');
 
   // ── Members Tab ──────────────────────────────────────────
   async function handleSaveMember() {
@@ -156,15 +159,23 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
     else showToast('שגיאה: ' + d.error, 'error');
   }
 
+  function handleDepartureTimePartChange(part, value) {
+    const hour = part === 'hour' ? value : departureHour;
+    const minute = part === 'minute' ? value : departureMinute;
+    setLocalSettings(p => ({ ...p, departureTime: `${hour}:${minute}` }));
+  }
+
   // ── Render ────────────────────────────────────────────────
   return (
     <div className="settings-page">
 
       {/* Tab bar */}
       <div className="settings-tab-bar">
-        <button className={`settings-tab${tab === 'members' ? ' active' : ''}`} onClick={() => setTab('members')}>נוסעים</button>
-        <button className={`settings-tab${tab === 'schedule' ? ' active' : ''}`} onClick={() => setTab('schedule')}>שיבוץ</button>
-        <button className={`settings-tab${tab === 'general' ? ' active' : ''}`} onClick={() => setTab('general')}>כללי</button>
+        <div className="settings-tab-container">
+          <button className={`settings-tab${tab === 'members' ? ' active' : ''}`} onClick={() => setTab('members')}>נוסעים</button>
+          <button className={`settings-tab${tab === 'schedule' ? ' active' : ''}`} onClick={() => setTab('schedule')}>שיבוץ</button>
+          <button className={`settings-tab${tab === 'general' ? ' active' : ''}`} onClick={() => setTab('general')}>כללי</button>
+        </div>
         <button className="settings-back-btn" onClick={onBack} title="חזור">›</button>
       </div>
 
@@ -172,7 +183,7 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
 
         {/* ── MEMBERS TAB ── */}
         {tab === 'members' && (
-          <>
+          <div className="members-tab-panel">
             {editingMember ? (
               <div className="member-editor">
                 <div className="member-editor-top">
@@ -292,7 +303,7 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
                 </button>
               </>
             )}
-          </>
+          </div>
         )}
 
         {/* ── SCHEDULE TAB ── */}
@@ -318,10 +329,10 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
                             onDragStart={() => handlePriorityDragStart(dayIdx, idx)}
                             onDragOver={e => handlePriorityDragOver(e, dayIdx, idx)}
                             onDrop={() => handlePriorityDrop(dayIdx, idx)}
-                            onDoubleClick={() => handleRemoveFromPriority(dayIdx, memberId)}
-                            title="לחץ פעמיים להסרה"
+                            onClick={() => handleRemoveFromPriority(dayIdx, memberId)}
+                            title="לחץ להסרה"
                           >
-                            <span className="schedule-item-num">.{idx + 1}</span>
+                            <span className="schedule-item-num">{idx + 1}.</span>
                             <span className="schedule-item-dot" style={{ background: m?.color || '#888' }} />
                             <span className="schedule-item-name">{m?.name || memberId}</span>
                           </div>
@@ -374,7 +385,7 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
 
         {/* ── GENERAL TAB ── */}
         {tab === 'general' && (
-          <>
+          <div className="general-tab-panel">
             <div className="settings-section-title">פרטי נסיעה</div>
 
             <div className="two-col-row">
@@ -382,15 +393,25 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
                 <div className="general-field">
                   <label>שעת יציאה:</label>
                 </div>
-                <div className="general-select-wrap">
-                  <span className="general-select-chevron">∨</span>
-                  <input
-                    type="time"
-                    value={localSettings.departureTime || '07:30'}
-                    onChange={e => setLocalSettings(p => ({ ...p, departureTime: e.target.value }))}
-                    dir="ltr"
-                    style={{ textAlign: 'right' }}
-                  />
+                <div className="general-select-wrap time-select-wrap">
+                  <span className="general-select-chevron">
+                    <img src={smallArrow} alt="" aria-hidden="true" />
+                  </span>
+                  <div className="time-select-group" dir="ltr">
+                    <select className="time-part-select" value={departureHour} onChange={e => handleDepartureTimePartChange('hour', e.target.value)}>
+                      {Array.from({ length: 24 }, (_, h) => {
+                        const v = String(h).padStart(2, '0');
+                        return <option key={v} value={v}>{v}</option>;
+                      })}
+                    </select>
+                    <span className="time-separator">:</span>
+                    <select className="time-part-select" value={departureMinute} onChange={e => handleDepartureTimePartChange('minute', e.target.value)}>
+                      {Array.from({ length: 60 }, (_, m) => {
+                        const v = String(m).padStart(2, '0');
+                        return <option key={v} value={v}>{v}</option>;
+                      })}
+                    </select>
+                  </div>
                 </div>
               </div>
               <div>
@@ -398,7 +419,9 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
                   <label>מושבים בנסיעה:</label>
                 </div>
                 <div className="general-select-wrap">
-                  <span className="general-select-chevron">∨</span>
+                  <span className="general-select-chevron">
+                    <img src={smallArrow} alt="" aria-hidden="true" />
+                  </span>
                   <select
                     value={localSettings.carSeats || 4}
                     onChange={e => setLocalSettings(p => ({ ...p, carSeats: parseInt(e.target.value) }))}
@@ -417,7 +440,9 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
               <label>שעת שליחת מיילים (יום לפני היציאה):</label>
             </div>
             <div className="general-select-wrap">
-              <span className="general-select-chevron">∨</span>
+              <span className="general-select-chevron">
+                <img src={smallArrow} alt="" aria-hidden="true" />
+              </span>
               <select
                 value={localSettings.emailSendHour ?? 20}
                 onChange={e => setLocalSettings(p => ({ ...p, emailSendHour: parseInt(e.target.value) }))}
@@ -432,18 +457,18 @@ export default function Settings({ members, settings, onBack, onMembersChange, o
               <label>כתובת ה URL של האפליקציה (מופיע בלינקים במייל):</label>
             </div>
             <div className="general-select-wrap">
-              <span className="general-select-chevron">∨</span>
               <input
                 value={localSettings.appUrl || 'http://localhost:3001'}
                 onChange={e => setLocalSettings(p => ({ ...p, appUrl: e.target.value }))}
                 placeholder="http://localhost:3001"
+                className="url-select-input"
                 dir="ltr"
               />
             </div>
 
             <button className="btn-save-general" onClick={handleSaveGeneral}>שמור הגדרות</button>
             <button className="btn-test-email" onClick={handleTestEmail}>שלח מייל בדיקה</button>
-          </>
+          </div>
         )}
 
       </div>

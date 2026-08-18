@@ -177,25 +177,27 @@ export default function App() {
 
       {/* Right sidebar */}
       <div className="app-sidebar">
-        {/* <div
-          className="sidebar-driver-avatar"
-          style={{ background: driver?.color || '#888' }}
-          onClick={() => setView('settings')}
-          title={driver?.name}
-        >
-          {driver?.avatar
-            ? <img src={driver.avatar} alt={driver.name} />
-            : driver?.name?.slice(0, 2) || '?'
-          }
-        </div> */}
+        {driver && (
+          <div
+            className="sidebar-driver-avatar"
+            style={{ background: driver.color || '#888' }}
+            onClick={() => setView('settings')}
+            title={driver.name}
+          >
+            {driver.avatar
+              ? <img src={driver.avatar} alt={driver.name} />
+              : driver.name?.slice(0, 2) || '?'
+            }
+          </div>
+        )}
 
         <button className="sidebar-settings-btn" onClick={() => setView('settings')} title="הגדרות">
           <img src={settingsIcon} alt="הגדרות" />
         </button>
 
-        {settings?.driverName && (
+        {driver && (
           <div className="sidebar-driver-label">
-            נהג/ת:<br />{settings.driverName}
+            נהג/ת: {driver.name}
           </div>
         )}
       </div>

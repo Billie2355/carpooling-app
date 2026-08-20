@@ -24,9 +24,9 @@ export default function DayNav({ currentDate, onPrev, onNext, onToday, isToday }
 
       <div className="day-nav-center">
         <div className="day-nav-date">{label}</div>
-        {!isToday && (
+        {/* {!isToday && (
           <button className="day-nav-today-btn" onClick={onToday}>חזור להיום</button>
-        )}
+        )} */}
       </div>
 
       {/* Next day arrow – rotated right (90°) */}
